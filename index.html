@@ -68,10 +68,11 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>9</b><span>已合并 PR</span></div>
-    <div class="stat"><b>6</b><span>corvus-gateway</span></div>
+    <div class="stat"><b>17</b><span>已合并 PR</span></div>
+    <div class="stat"><b>14</b><span>corvus-gateway</span></div>
     <div class="stat"><b>1</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
+    <div class="stat"><b>1</b><span>dyokto</span></div>
   </div>
 
   <h2>代表性工作</h2>
@@ -129,6 +130,31 @@
       <code>Header.Size()</code> 会在 int64 里溢出回绕，让一个 64 字节的空文件通过大小检查。
     </p>
     <p class="why">证明：理解数值边界为什么重要，能写固定现状而非擅自改代码的测试。</p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/corvus-gateway/corvus/pull/796">corvus #796</a> — 一个命令跑完所有网关测试</h3>
+    <div class="meta">Lua · 从任意目录运行、失败列出文件、非零退出</div>
+    <p>
+      17 个网关 Lua 测试散落在不同文件，文档里的三种循环各有问题：失败后不退出、
+      交互式终端被关掉、CI 各写一份。新的 <code>run.sh</code> 先切到仓库根，
+      支持指定单个文件，失败后继续跑完并列出所有失败文件。
+    </p>
+    <p>
+      维护者评价："One command for all Lua tests is a real help for anyone touching the gateway."
+    </p>
+    <p class="why">证明：能把重复的手工流程做成一个可靠命令，并按 review 逐条补边界情况。</p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/corvus-gateway/corvus/pull/827">corvus #827</a> — IPv6 解析器的边界测试</h3>
+    <div class="meta">Lua · 11 个边界 case + 注释，不改解析器</div>
+    <p>
+      给手写的 IPv6 前缀解析器补了 11 个边界测试：全零地址、<code>::</code> 代表一组/零组、
+      九组、单个前导冒号、超长组、非十六进制、zone ID、空地址等。每个期望值先从源码推导，
+      再跑测试确认——全部一次通过。并用负向验证证明测试不是摆设：把分组数上限从 7 改成 8，测试立刻失败。
+    </p>
+    <p class="why">证明：能从代码推导预期行为，用测试锁住边界而不擅自改实现。</p>
   </div>
 
   <h2>自己的项目</h2>
