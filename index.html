@@ -68,9 +68,9 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>17</b><span>已合并 PR</span></div>
-    <div class="stat"><b>14</b><span>corvus-gateway</span></div>
-    <div class="stat"><b>1</b><span>tinygo（Dave Cheney 合并）</span></div>
+    <div class="stat"><b>28</b><span>已合并 PR</span></div>
+    <div class="stat"><b>23</b><span>corvus-gateway</span></div>
+    <div class="stat"><b>2</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
     <div class="stat"><b>1</b><span>dyokto</span></div>
   </div>
@@ -155,6 +155,28 @@
       再跑测试确认——全部一次通过。并用负向验证证明测试不是摆设：把分组数上限从 7 改成 8，测试立刻失败。
     </p>
     <p class="why">证明：能从代码推导预期行为，用测试锁住边界而不擅自改实现。</p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/corvus-gateway/corvus/pull/828">corvus #828</a> — 修好一个永远不会失败的检查</h3>
+    <div class="meta">Shell · 发现 release smoke test 无法报错</div>
+    <p>
+      发布检查用 <code>! docker logs ... | grep -q</code>——bash 的 <code>-e</code> 遇到 <code>!</code> 取反不会退出，
+      所以即使日志有权限错误，检查也永远通过。改成写日志到文件再判断。
+      同时把 16 个脚本纳入 ShellCheck + actionlint CI，警告从 54 条降到 0。
+    </p>
+    <p class="why">证明：能发现"看起来在检查、实际永不失败"的隐形缺陷。</p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/tinygo-org/tinygo/pull/6829">tinygo #6829</a> — 让测试 flag 回归标准语义</h3>
+    <div class="meta">Go 编译器 · Dave Cheney 合并</div>
+    <p>
+      <code>tinygo test</code> 把 <code>-cpuprofile</code>/<code>-timeout</code> 占用为自身参数，
+      与 <code>go test</code> 语义冲突。改成透传给测试二进制，旧 flag 改名 <code>-volume-timeout</code>，
+      并修正相对路径在包目录而非调用目录生成 profile 的问题。
+    </p>
+    <p class="why">证明：能处理工具链的 flag 兼容性与路径语义，被核心维护者接受。</p>
   </div>
 
   <h2>自己的项目</h2>
