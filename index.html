@@ -68,14 +68,28 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>50</b><span>已合并 PR</span></div>
+    <div class="stat"><b>51</b><span>已合并 PR</span></div>
     <div class="stat"><b>41</b><span>corvus-gateway</span></div>
-    <div class="stat"><b>2</b><span>tinygo（Dave Cheney 合并）</span></div>
+    <div class="stat"><b>3</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
     <div class="stat"><b>5</b><span>dyokto</span></div>
   </div>
 
   <h2>代表性工作</h2>
+
+  <div class="card">
+    <h3><a href="https://github.com/tinygo-org/tinygo/pull/7620">tinygo #7620</a> — AVR 只读 .data 的 RAM 统计</h3>
+    <div class="meta">Go 编译器 / 链接器 · Dave Cheney 复核尺寸报告后合并</div>
+    <p>
+      AVR 目标把 <code>.rodata</code> 链入 RAM 中的 <code>.data</code>；当所有输入段都不可写时，
+      链接器会清掉 <code>SHF_WRITE</code>，但启动代码仍会从 flash 拷贝它。<code>loadProgramSize</code>
+      只按写标志判断，导致 <code>-size</code> 少报上百字节 RAM。
+    </p>
+    <p>
+      修复按段名识别只读 <code>.data</code>；回归测试按维护者建议改为真实编译 AVR 程序并核对 ELF 段大小。
+      维护者用 <code>llvm-readelf</code> / <code>llvm-nm</code> 逐个复核了 7 个示例的 flash 与 RAM 数值。
+    </p>
+  </div>
 
   <div class="card">
     <h3><a href="https://github.com/corvus-gateway/corvus/pull/757">corvus #757</a> — 把一次失误变成全员受益的检查</h3>
