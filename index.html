@@ -68,14 +68,27 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>51</b><span>已合并 PR</span></div>
-    <div class="stat"><b>41</b><span>corvus-gateway</span></div>
+    <div class="stat"><b>53</b><span>已合并 PR</span></div>
+    <div class="stat"><b>43</b><span>corvus-gateway</span></div>
     <div class="stat"><b>3</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
     <div class="stat"><b>5</b><span>dyokto</span></div>
   </div>
 
   <h2>代表性工作</h2>
+
+  <div class="card">
+    <h3><a href="https://github.com/corvus-gateway/corvus/pull/1203">corvus #1203</a> — 补全中文控制台与安全例外文案</h3>
+    <div class="meta">TypeScript / i18n · 一次补齐 278 条异常页与 56 条主字典</div>
+    <p>
+      中文异常页原本只有 56/278 条键，主字典也缺少 56 条新文案，界面静默回退英文。
+      按西语 #1117 的模式补齐并把异常页模块改为全量 <code>Record</code>，同时用脚本校验键集合与占位符一致。
+    </p>
+    <p>
+      CI <code>tsc</code> 又抓出上游刚加的两条自我账号文案，补上后全绿。评审要求主字典保持
+      <code>Partial</code>（遵循 CONTRIBUTING，避免上游只加 ko/en 键时误报）并统一量词「个主机」，改完复核合并。
+    </p>
+  </div>
 
   <div class="card">
     <h3><a href="https://github.com/tinygo-org/tinygo/pull/7620">tinygo #7620</a> — AVR 只读 .data 的 RAM 统计</h3>
