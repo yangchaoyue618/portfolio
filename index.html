@@ -68,8 +68,8 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>56</b><span>已合并 PR</span></div>
-    <div class="stat"><b>46</b><span>corvus-gateway</span></div>
+    <div class="stat"><b>57</b><span>已合并 PR</span></div>
+    <div class="stat"><b>47</b><span>corvus-gateway</span></div>
     <div class="stat"><b>3</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
     <div class="stat"><b>5</b><span>dyokto</span></div>
@@ -81,14 +81,14 @@
     <h3>corvus #1232 / #1233 / #1236 — 四种语言的控制台全量补译</h3>
     <div class="meta">TypeScript / i18n · 法语、日语、俄语 + 之前的中文</div>
     <p>
-      在 #1203 中文补译之后，按同一模式补齐法语、日语、俄语：每种语言新增 <code>a11y.ts</code>
+      在 #1203 中文补译之后，按同一模式补齐德语、法语、日语、俄语：每种语言新增 <code>a11y.ts</code>
       与 <code>backendtls.ts</code>、把异常页字典补到 278/278、主字典补齐 58 条，并同步收缩
       <code>KNOWN_GAPS</code> 与 a11y 结构测试清单。
     </p>
     <p>
       所有 PR 都用脚本核对键集合与占位符一致；评审指出 <code>historySearch</code>（位于
       <code>alerts.en.ts</code>）与术语一致性后逐一修正，日语分支再通过合并提交解决与法/俄 PR
-      的测试清单冲突。三个 PR 全部 CI 全绿合并，#583 除德语外六种语言已全部补齐。
+      的测试清单冲突。五个 PR 全部 CI 全绿合并，#583 六种语言已全部补齐，<code>KNOWN_GAPS</code> 归零。
     </p>
   </div>
 
