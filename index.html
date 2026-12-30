@@ -68,7 +68,7 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>59</b><span>已合并 PR</span></div>
+    <div class="stat"><b>60</b><span>已合并 PR</span></div>
     <div class="stat"><b>49</b><span>corvus-gateway</span></div>
     <div class="stat"><b>3</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
@@ -76,6 +76,19 @@
   </div>
 
   <h2>代表性工作</h2>
+
+  <div class="card">
+    <h3><a href="https://github.com/codifystudios/tidefly/pull/102">tidefly #102</a> — 让定时清理覆盖所有 worker</h3>
+    <div class="meta">Go / 容器编排 · 新项目首个 PR，两轮评审后合并</div>
+    <p>
+      定时清理任务只使用 <code>nodes.Local()</code>，导致 plane 自己清理旧容器和卷，而 worker 上的旧版本镜像不断堆积直到磁盘写满。
+      改为在 plane 和每个已连接的 worker 上运行同一套清理，每个 runtime 独立 2 分钟超时，离线节点跳过。
+    </p>
+    <p>
+      跨服务器卷归属按 <code>projects.worker_id</code> 判断，无法归属的记录保留；资源错误只计数记录、不触发整个任务重试。
+      配套测试覆盖 plane/worker、离线、失败隔离、超时和卷归属，本地用 sqlite 内存库真跑验证过关键断言。
+    </p>
+  </div>
 
   <div class="card">
     <h3>corvus #1232 / #1233 / #1236 — 四种语言的控制台全量补译</h3>
