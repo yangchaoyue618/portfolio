@@ -68,7 +68,7 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>62</b><span>已合并 PR</span></div>
+    <div class="stat"><b>63</b><span>已合并 PR</span></div>
     <div class="stat"><b>50</b><span>corvus-gateway</span></div>
     <div class="stat"><b>3</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
@@ -100,6 +100,19 @@
     <p>
       评审指出生成器不应另维护 feature 清单，于是把 webhook 的密钥升级从 <code>webhook.Module()</code> 移到仅服务端执行的
       <code>UpgradeSecretsOnStart()</code>。改动后文档与维护者从 <code>main</code> 实测的结果逐字节一致。
+    </p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/codifystudios/tidefly/pull/119">tidefly #119</a> — 把架构与规模约束做成 Go 测试</h3>
+    <div class="meta">Go / CI · Closes #23</div>
+    <p>
+      在 <code>tests/style/guide_test.go</code> 中落实 <code>docs/style-guide.md</code>：platform 层只允许导入
+      <code>platform/…</code>、<code>models</code> 与 <code>infra/runtime</code>；单文件 ≤500 行、每目录 ≤8 个非测试 Go 文件；生成代码豁免。
+    </p>
+    <p>
+      现有违规按「路径 + 最大允许值」钉在 <code>tests/style/baseline.txt</code>，只拦截增长，重构变短仍通过。
+      用反例探针逐条验证过 import 违规、文件/目录增长与生成文件豁免。
     </p>
   </div>
 
