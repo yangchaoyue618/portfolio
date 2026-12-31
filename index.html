@@ -68,7 +68,7 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>61</b><span>已合并 PR</span></div>
+    <div class="stat"><b>62</b><span>已合并 PR</span></div>
     <div class="stat"><b>50</b><span>corvus-gateway</span></div>
     <div class="stat"><b>3</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
@@ -87,6 +87,19 @@
     <p>
       跨服务器卷归属按 <code>projects.worker_id</code> 判断，无法归属的记录保留；资源错误只计数记录、不触发整个任务重试。
       配套测试覆盖 plane/worker、离线、失败隔离、超时和卷归属，本地用 sqlite 内存库真跑验证过关键断言。
+    </p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/codifystudios/tidefly/pull/113">tidefly #113</a> — OpenAPI 文档进仓并在 CI 防漂移</h3>
+    <div class="meta">Go / Huma / CI · Closes #37</div>
+    <p>
+      用 <code>cmd/tidefly-openapi</code> 从 <code>bootstrap.Features()</code> 直接导出 77 条路径、111 个 schema 的
+      <code>docs/openapi.json</code>，无需数据库、容器运行时或运行中的服务；CI 增加 <code>-check</code>，路由或模型一变就失败。
+    </p>
+    <p>
+      评审指出生成器不应另维护 feature 清单，于是把 webhook 的密钥升级从 <code>webhook.Module()</code> 移到仅服务端执行的
+      <code>UpgradeSecretsOnStart()</code>。改动后文档与维护者从 <code>main</code> 实测的结果逐字节一致。
     </p>
   </div>
 
