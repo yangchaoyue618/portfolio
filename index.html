@@ -68,7 +68,7 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>68</b><span>已合并 PR</span></div>
+    <div class="stat"><b>69</b><span>已合并 PR</span></div>
     <div class="stat"><b>52</b><span>corvus-gateway</span></div>
     <div class="stat"><b>3</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
@@ -76,6 +76,18 @@
   </div>
 
   <h2>代表性工作</h2>
+
+  <div class="card">
+    <h3><a href="https://github.com/codifystudios/tidefly/pull/141">tidefly #141</a> — 用 testkit 覆盖 job 生命周期</h3>
+    <div class="meta">Go / River / 集成测试 · Part of #14</div>
+    <p>
+      通过 <code>tests/testkit</code> 启动真实 plane 与内存 runtime，按 deploy → redeploy → autoscale → heal
+      逐步断言容器名称与镜像，而不是只验证 job 成功。
+    </p>
+    <p>
+      评审要求复用 testkit 而非另造 fake runtime，重写后 CI 全绿合并。本地用真 Postgres 跑了完整 <code>tests/api</code> 验证。
+    </p>
+  </div>
 
   <div class="card">
     <h3><a href="https://github.com/codifystudios/tidefly/pull/133">tidefly #133 / #134</a> — 补齐 webhook 与 agent 入网测试</h3>
