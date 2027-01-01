@@ -68,7 +68,7 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>65</b><span>已合并 PR</span></div>
+    <div class="stat"><b>67</b><span>已合并 PR</span></div>
     <div class="stat"><b>52</b><span>corvus-gateway</span></div>
     <div class="stat"><b>3</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
@@ -76,6 +76,20 @@
   </div>
 
   <h2>代表性工作</h2>
+
+  <div class="card">
+    <h3><a href="https://github.com/codifystudios/tidefly/pull/133">tidefly #133 / #134</a> — 补齐 webhook 与 agent 入网测试</h3>
+    <div class="meta">Go / webhook / mTLS · Part of #15</div>
+    <p>
+      #133 用无数据库测试覆盖 GitHub、Gitea、GitLab、Bitbucket、generic 五种 provider 的签名校验、
+      branch/tag/ping 解析与畸形 JSON 处理；#134 用真实数据库测试覆盖 <code>/api/v1/agent/register</code>
+      的无效 token、一次性 token 重放、重复 worker 与完整 mTLS 证书包返回。
+    </p>
+    <p>
+      评审指出 <code>noctx</code> 与共享数据库状态问题后逐一修正（<code>NewRequestWithContext</code>、清空 CA 表），
+      CI 全绿合并。
+    </p>
+  </div>
 
   <div class="card">
     <h3><a href="https://github.com/corvus-gateway/corvus/pull/1252">corvus #1252</a> — OpenResty 供应链更新到 1.31.11.1</h3>
