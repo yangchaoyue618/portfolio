@@ -68,7 +68,7 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>67</b><span>已合并 PR</span></div>
+    <div class="stat"><b>68</b><span>已合并 PR</span></div>
     <div class="stat"><b>52</b><span>corvus-gateway</span></div>
     <div class="stat"><b>3</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
@@ -88,6 +88,19 @@
     <p>
       评审指出 <code>noctx</code> 与共享数据库状态问题后逐一修正（<code>NewRequestWithContext</code>、清空 CA 表），
       CI 全绿合并。
+    </p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/codifystudios/tidefly/pull/132">tidefly #132</a> — 登录、会话与改密测试</h3>
+    <div class="meta">Go / 数据库集成测试 · Part of #15</div>
+    <p>
+      在 <code>tests/plane/auth/sessions_test.go</code> 中用真实 Postgres 覆盖首次注册、登录失败、
+      refresh 轮换与重放拒绝、logout / logout-all、<code>/auth/me</code> 授权与修改密码。
+    </p>
+    <p>
+      每个测试用回滚事务隔离共享数据库状态，并修正 GORM <code>default:true</code> 导致的
+      <code>Active=false</code> 与 Huma 的 204 响应断言；CI 真数据库全绿合并。
     </p>
   </div>
 
