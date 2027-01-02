@@ -68,8 +68,8 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>70</b><span>已合并 PR</span></div>
-    <div class="stat"><b>52</b><span>corvus-gateway</span></div>
+    <div class="stat"><b>71</b><span>已合并 PR</span></div>
+    <div class="stat"><b>53</b><span>corvus-gateway</span></div>
     <div class="stat"><b>3</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
     <div class="stat"><b>5</b><span>dyokto</span></div>
@@ -126,6 +126,18 @@
     <p>
       每个测试用回滚事务隔离共享数据库状态，并修正 GORM <code>default:true</code> 导致的
       <code>Active=false</code> 与 Huma 的 204 响应断言；CI 真数据库全绿合并。
+    </p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/corvus-gateway/corvus/pull/1249">corvus #1249</a> — 日文与荷兰文安全例外页全量补齐</h3>
+    <div class="meta">TypeScript / i18n · 收尾 #583</div>
+    <p>
+      把日文与荷兰文的 <code>exceptions.ts</code> 补到 278/278 键，并用脚本核对键集合与占位符一致；
+      经历多轮母语术语评审（ボディ、over te slaan、Aanvalsmodus、uitsluit、je、<code>zou … hebben overgeslagen</code> 等）逐一修正。
+    </p>
+    <p>
+      CI 全绿合并，维护者随后关闭 #583：六种语言的控制台与异常页全部补齐。
     </p>
   </div>
 
@@ -204,7 +216,7 @@
     <p>
       所有 PR 都用脚本核对键集合与占位符一致；评审指出 <code>historySearch</code>（位于
       <code>alerts.en.ts</code>）与术语一致性后逐一修正，日语分支再通过合并提交解决与法/俄 PR
-      的测试清单冲突。五个 PR 全部 CI 全绿合并，#583 六种语言已全部补齐，<code>KNOWN_GAPS</code> 归零。
+      的测试清单冲突。六个 PR 全部 CI 全绿合并，#583 六种语言已全部补齐，<code>KNOWN_GAPS</code> 归零，issue 已由维护者关闭。
     </p>
   </div>
 
