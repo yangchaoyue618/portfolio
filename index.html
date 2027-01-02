@@ -68,7 +68,7 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>69</b><span>已合并 PR</span></div>
+    <div class="stat"><b>70</b><span>已合并 PR</span></div>
     <div class="stat"><b>52</b><span>corvus-gateway</span></div>
     <div class="stat"><b>3</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
@@ -76,6 +76,19 @@
   </div>
 
   <h2>代表性工作</h2>
+
+  <div class="card">
+    <h3><a href="https://github.com/codifystudios/tidefly/pull/148">tidefly #148</a> — 健康检查与缩容冷却测试</h3>
+    <div class="meta">Go / 集成测试 · Part of #14</div>
+    <p>
+      在 #141 的 <code>tests/api/lifecycle_test.go</code> 上补齐 <code>HealthCheckWorker</code>：
+      容器在跑时恢复状态并保留 <code>last_error</code>，因重启次数耗尽而放弃的服务保持 failed；
+      并验证低负载下 3 分钟缩容冷却期内不会移除副本。
+    </p>
+    <p>
+      修复了与 #141 合并文件同名导致的 add/add 冲突，真 Postgres 上 <code>tests/api</code> 全绿合并。
+    </p>
+  </div>
 
   <div class="card">
     <h3><a href="https://github.com/codifystudios/tidefly/pull/141">tidefly #141</a> — 用 testkit 覆盖 job 生命周期</h3>
