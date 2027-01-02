@@ -79,6 +79,18 @@
   <h2>代表性工作</h2>
 
   <div class="card">
+    <h3><a href="https://github.com/codifystudios/tidefly/pull/166">tidefly #166</a> — 按项目成员过滤容器 SSE 事件</h3>
+    <div class="meta">Go / SSE / 多租户隔离 · Part of #78</div>
+    <p>
+      把 <code>/api/v1/events/stream</code> 从管理员专属改为成员可用，但按 <code>access.Scope</code> 同一套规则过滤每条
+      <code>container</code> 事件：管理员看全部，成员只看自己项目已部署容器的事件，兼容旧版项目标签并支持 service-ID 回退。
+    </p>
+    <p>
+      测试覆盖自己 / 他人 / 无项目服务、旧标签、未托管容器与成员变更后的重连；真 Postgres 下 <code>tests/api</code>、<code>tests/style</code> 全绿。
+    </p>
+  </div>
+
+  <div class="card">
     <h3><a href="https://github.com/codifystudios/tidefly/pull/149">tidefly #149</a> — 按项目成员过滤 WebSocket 事件</h3>
     <div class="meta">Go / WebSocket / 多租户隔离 · Part of #78</div>
     <p>
