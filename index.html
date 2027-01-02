@@ -68,14 +68,29 @@
   </p>
 
   <div class="stats">
-    <div class="stat"><b>71</b><span>已合并 PR</span></div>
+    <div class="stat"><b>72</b><span>已合并 PR</span></div>
     <div class="stat"><b>53</b><span>corvus-gateway</span></div>
+    <div class="stat"><b>9</b><span>tidefly</span></div>
     <div class="stat"><b>3</b><span>tinygo（Dave Cheney 合并）</span></div>
     <div class="stat"><b>1</b><span>ClickHouse</span></div>
     <div class="stat"><b>5</b><span>dyokto</span></div>
   </div>
 
   <h2>代表性工作</h2>
+
+  <div class="card">
+    <h3><a href="https://github.com/codifystudios/tidefly/pull/149">tidefly #149</a> — 按项目成员过滤 WebSocket 事件</h3>
+    <div class="meta">Go / WebSocket / 多租户隔离 · Part of #78</div>
+    <p>
+      在 <code>eventbus.Event</code> 上加 <code>ProjectID</code>，发布时一次性查项目成员并注入广播过滤器；
+      管理员同样按订阅主题过滤，普通成员 fail closed，无项目事件仅 <code>metrics</code> 放行，
+      避免每连接一次数据库查询与读锁下的成员表写入。
+    </p>
+    <p>
+      测试用真实 deploy / delete 覆盖自己项目、他人项目与移除成员后的精确 marker 事件。
+      评审称赞六点全部到位，<code>gocyclo</code> 超限拆分后 CI 全绿合并。
+    </p>
+  </div>
 
   <div class="card">
     <h3><a href="https://github.com/codifystudios/tidefly/pull/148">tidefly #148</a> — 健康检查与缩容冷却测试</h3>
